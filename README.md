@@ -35,9 +35,13 @@ Click the item to refresh it. It refreshes by itself every 2 seconds.
 - **Compaction:** a `compact_boundary` newer than the last reply shows its `postTokens`.
 - **Context window**, first match wins:
   1. `claudeContext.windows` in the VS Code settings,
-  2. `modelSettings.<model>.autoCompactWindow` in `~/.claude/settings.json`,
+  2. `modelSettings.<model>.autoCompactWindow` in `~/.claude/settings.json`, or the top-level
+     `autoCompactWindow` there for a model without its own value,
   3. 1M for a model id ending in `[1m]`,
   4. `claudeContext.defaultWindow` (1M).
+
+  The extension does not know the maximum of a model: if the top-level value is larger than that,
+  set the model in `claudeContext.windows`.
 
   Auto-compact starts a little before 100%: with a 400k limit it was observed around 372k.
 - **Account limits:** `rate_limits` from `~/.claude/plugins/claude-hud/heartbeat.json`, where

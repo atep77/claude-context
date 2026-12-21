@@ -161,14 +161,18 @@ function sessionFor(folder, preferEntrypoint = 'claude-vscode') {
     return fallback;
 }
 
-/** autoCompactWindow from ~/.claude/settings.json for a model, or null. */
+/**
+ * autoCompactWindow from ~/.claude/settings.json for a model, or null. As in Claude Code, the value of
+ * the model replaces the top-level one, also when it is "auto" (the size is then not known here).
+ */
 function configuredWindow(model) {
     try {
         const settings = JSON.parse(fs.readFileSync(path.join(CLAUDE_DIR, 'settings.json'), 'utf8'));
         const ms = settings.modelSettings || {};
         const base = model.replace(/\[.*\]$/, '');
-        const entry = ms[model] || ms[base];
-        return entry && entry.autoCompactWindow ? entry.autoCompactWindow : null;
+        const entry = ms[model] || ms[base] || {};
+        const value = entry.autoCompactWindow ?? settings.autoCompactWindow;
+        return typeof value === 'number' && value > 0 ? value : null;
     }
     catch {
         return null;

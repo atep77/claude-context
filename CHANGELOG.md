@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Reads the top-level `autoCompactWindow` for a model without its own value in `modelSettings`.
+
 ## 0.4.0
 
 - Icon.
